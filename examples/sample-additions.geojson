@@ -1,0 +1,582 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.0026949,
+      0.000539
+     ],
+     [
+      -0.001078,
+      0.000539
+     ],
+     [
+      0.0003593,
+      0.0007186
+     ],
+     [
+      0.0026949,
+      0.0008085
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "road",
+    "status": "verified",
+    "verified_how": "gps_survey",
+    "name": "New Link Road",
+    "highway": "residential",
+    "note": "Built in 2025; walked end to end with phone GPS",
+    "evidence": "https://example.org/sample-trace.gpx",
+    "added_by": "amina",
+    "date": "2026-11-30",
+    "review_status": "ready_for_osm",
+    "reviewed_by": "joseph",
+    "review_date": "2026-12-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.0011678,
+      0.0026949
+     ],
+     [
+      0.0013475,
+      0.0017068
+     ],
+     [
+      0.0017966,
+      0.0011229
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "road",
+    "status": "estimate",
+    "highway": "track",
+    "note": "Dirt track, position traced from memory",
+    "added_by": "joseph",
+    "date": "2026-12-02"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.0020661,
+       0.0001797
+      ],
+      [
+       -0.0019044,
+       0.0001797
+      ],
+      [
+       -0.0019044,
+       0.0003054
+      ],
+      [
+       -0.0020661,
+       0.0003054
+      ],
+      [
+       -0.0020661,
+       0.0001797
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "building",
+    "status": "verified",
+    "verified_how": "photo",
+    "building_type": "house",
+    "evidence": "https://example.org/sample-photo-1.jpg",
+    "note": "Photographed from the street; footprint paced out",
+    "added_by": "amina",
+    "date": "2026-12-01",
+    "review_status": "ready_for_osm",
+    "reviewed_by": "joseph",
+    "review_date": "2026-12-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.0017966,
+       0.0001797
+      ],
+      [
+       -0.0016349,
+       0.0001797
+      ],
+      [
+       -0.0016349,
+       0.0003054
+      ],
+      [
+       -0.0017966,
+       0.0003054
+      ],
+      [
+       -0.0017966,
+       0.0001797
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "building",
+    "status": "verified",
+    "verified_how": "photo",
+    "building_type": "house",
+    "evidence": "https://example.org/sample-photo-2.jpg",
+    "note": "Photographed from the street; footprint paced out",
+    "added_by": "amina",
+    "date": "2026-12-01",
+    "review_status": "ready_for_osm",
+    "reviewed_by": "joseph",
+    "review_date": "2026-12-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.0008085,
+       0.0001797
+      ],
+      [
+       -0.0006468,
+       0.0001797
+      ],
+      [
+       -0.0006468,
+       0.0003054
+      ],
+      [
+       -0.0008085,
+       0.0003054
+      ],
+      [
+       -0.0008085,
+       0.0001797
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "building",
+    "status": "verified",
+    "verified_how": "photo",
+    "building_type": "house",
+    "evidence": "https://example.org/sample-photo-3.jpg",
+    "note": "Photographed from the street; footprint paced out",
+    "added_by": "amina",
+    "date": "2026-12-01",
+    "review_status": "ready_for_osm",
+    "reviewed_by": "joseph",
+    "review_date": "2026-12-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.000539,
+       0.0001797
+      ],
+      [
+       -0.0003773,
+       0.0001797
+      ],
+      [
+       -0.0003773,
+       0.0003054
+      ],
+      [
+       -0.000539,
+       0.0003054
+      ],
+      [
+       -0.000539,
+       0.0001797
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "building",
+    "status": "verified",
+    "verified_how": "photo",
+    "building_type": "house",
+    "evidence": "https://example.org/sample-photo-4.jpg",
+    "note": "Photographed from the street; footprint paced out",
+    "added_by": "amina",
+    "date": "2026-12-01",
+    "review_status": "ready_for_osm",
+    "reviewed_by": "joseph",
+    "review_date": "2026-12-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.0001797,
+       0.0013026
+      ],
+      [
+       0.0003414,
+       0.0013026
+      ],
+      [
+       0.0003414,
+       0.0014283
+      ],
+      [
+       0.0001797,
+       0.0014283
+      ],
+      [
+       0.0001797,
+       0.0013026
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "building",
+    "status": "verified",
+    "verified_how": "photo",
+    "building_type": "house",
+    "evidence": "https://example.org/sample-photo-5.jpg",
+    "note": "Photographed from the street; footprint paced out",
+    "added_by": "amina",
+    "date": "2026-12-01",
+    "review_status": "unreviewed"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.000539,
+       0.0013475
+      ],
+      [
+       0.0007007,
+       0.0013475
+      ],
+      [
+       0.0007007,
+       0.0014732
+      ],
+      [
+       0.000539,
+       0.0014732
+      ],
+      [
+       0.000539,
+       0.0013475
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "building",
+    "status": "verified",
+    "verified_how": "photo",
+    "building_type": "house",
+    "evidence": "https://example.org/sample-photo-6.jpg",
+    "note": "Photographed from the street; footprint paced out",
+    "added_by": "amina",
+    "date": "2026-12-01",
+    "review_status": "unreviewed"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.0013475,
+       0.0001797
+      ],
+      [
+       0.0015092,
+       0.0001797
+      ],
+      [
+       0.0015092,
+       0.0003054
+      ],
+      [
+       0.0013475,
+       0.0003054
+      ],
+      [
+       0.0013475,
+       0.0001797
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "building",
+    "status": "verified",
+    "verified_how": "photo",
+    "building_type": "house",
+    "evidence": "https://example.org/sample-photo-7.jpg",
+    "note": "Photographed from the street; footprint paced out",
+    "added_by": "amina",
+    "date": "2026-12-01",
+    "review_status": "unreviewed"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.001617,
+       0.0001797
+      ],
+      [
+       0.0017787,
+       0.0001797
+      ],
+      [
+       0.0017787,
+       0.0003054
+      ],
+      [
+       0.001617,
+       0.0003054
+      ],
+      [
+       0.001617,
+       0.0001797
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "building",
+    "status": "verified",
+    "verified_how": "photo",
+    "building_type": "house",
+    "evidence": "https://example.org/sample-photo-8.jpg",
+    "note": "Photographed from the street; footprint paced out",
+    "added_by": "amina",
+    "date": "2026-12-01",
+    "review_status": "unreviewed"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.0018865,
+       0.0013475
+      ],
+      [
+       -0.0017248,
+       0.0013475
+      ],
+      [
+       -0.0017248,
+       0.0014732
+      ],
+      [
+       -0.0018865,
+       0.0014732
+      ],
+      [
+       -0.0018865,
+       0.0013475
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "building",
+    "status": "estimate",
+    "note": "Under construction",
+    "added_by": "mulenga",
+    "date": "2026-12-05"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.0015271,
+       0.0013475
+      ],
+      [
+       -0.0013654,
+       0.0013475
+      ],
+      [
+       -0.0013654,
+       0.0014732
+      ],
+      [
+       -0.0015271,
+       0.0014732
+      ],
+      [
+       -0.0015271,
+       0.0013475
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "building",
+    "status": "estimate",
+    "note": "Under construction",
+    "added_by": "mulenga",
+    "date": "2026-12-05"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.0020661,
+       0.0018865
+      ],
+      [
+       0.0022278,
+       0.0018865
+      ],
+      [
+       0.0022278,
+       0.0020122
+      ],
+      [
+       0.0020661,
+       0.0020122
+      ],
+      [
+       0.0020661,
+       0.0018865
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "building",
+    "status": "estimate",
+    "note": "Under construction",
+    "added_by": "mulenga",
+    "date": "2026-12-05"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.98e-05,
+     0.0017068
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "status": "verified",
+    "verified_how": "site_visit",
+    "name": "Community market",
+    "osm_tags": {
+     "amenity": "marketplace"
+    },
+    "added_by": "mulenga",
+    "date": "2026-12-05",
+    "review_status": "submitted",
+    "reviewed_by": "amina",
+    "review_date": "2026-12-06",
+    "osm_ref": "changeset/000000000"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0013475,
+     0.0008983
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "status": "verified",
+    "verified_how": "site_visit",
+    "name": "Clinic",
+    "added_by": "joseph",
+    "date": "2026-12-03",
+    "review_status": "reviewed",
+    "reviewed_by": "mulenga",
+    "review_date": "2026-12-11",
+    "note": "Needs osm_tags before it can be prepared for OpenStreetMap"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.0022458,
+     0.0002695
+    ]
+   },
+   "properties": {
+    "kind": "place",
+    "status": "estimate",
+    "name": "School (planned)",
+    "added_by": "amina",
+    "date": "2026-12-08"
+   }
+  }
+ ]
+}
