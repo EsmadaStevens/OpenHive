@@ -13,6 +13,8 @@ This is a first draft. It will change as the people who contribute shape it.
 
 Nobody reviews their own additions. The checker in `tools/local_layer.py` enforces this.
 
+How to review, step by step, is in [REVIEWING.md](REVIEWING.md).
+
 ## Becoming a reviewer
 
 At first, reviewers are people who have had several of their own additions reviewed and accepted, or who already map on OpenStreetMap. A maintainer adds them to a list of reviewers in this repository.
