@@ -178,7 +178,9 @@
   <way id="10">
     <nd ref="19"/>
     <nd ref="20"/>
-    <tag k="highway" v="residential"/>
+    <tag k="highway" v="construction"/>
+    <tag k="construction" v="residential"/>
+    <tag k="surface" v="unpaved"/>
   </way>
   <way id="11">
     <nd ref="21"/>

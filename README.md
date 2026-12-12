@@ -29,7 +29,7 @@ It is planned as three parts. **Each works on its own:** you can use the local l
 
 | Part | What it does | Status |
 | --- | --- | --- |
-| **Local layer** | People who live in an area add the roads, buildings and places the map is missing, each with a record of who added it, how it was checked and whether it has been reviewed | **First version here** |
+| **Local layer** | People who live in an area add what the map is missing (roads, buildings, places, speed bumps, bus stops) and correct what's out of date (roads now tarred, new street names), each with a record of who added it, how it was checked and whether it has been reviewed | **First version here** |
 | **OpenMap Engine** | Turns OpenStreetMap data plus the local layer into a walkable 3D scene for a game engine | Planned |
 | **Hive Sim** | Lightweight simulated characters that see, hear and react, running offline on an ordinary laptop | Planned |
 
@@ -40,8 +40,8 @@ The first project built on OpenHive will be *Hollowed: Outbreak*, a multiplayer 
 | Tool | What it does |
 | --- | --- |
 | `tools/local_layer.py` | Checks a local-layer file: every addition needs a contributor, date, how sure we are and how it was checked; review rules are enforced |
-| `tools/map_preview.py` | Draws what OpenStreetMap knows about an area, highlights streets with no name, draws local additions on top, and summarises them |
-| `tools/prepare_osm.py` | Gathers reviewed additions into a file a mapper can check and upload to OpenStreetMap by hand. **It uploads nothing itself.** |
+| `tools/map_preview.py` | Draws what OpenStreetMap knows about an area, highlights streets with no name and roads still marked as under construction, draws local additions and corrections on top, and summarises them |
+| `tools/prepare_osm.py` | Gathers reviewed additions into a file, and corrections into a checklist, that a mapper checks and uploads to OpenStreetMap by hand. **It uploads nothing itself.** |
 
 How to add things, including how to take photos, is in [local-layer/README.md](local-layer/README.md). Who reviews, and how disagreements are settled, is in [GOVERNANCE.md](GOVERNANCE.md).
 

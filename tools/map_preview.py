@@ -50,6 +50,7 @@ COLOUR = {
     "unnamed_road": "#d98c3a",   # amber: on the map, but no name
     "building": "#c9c9c9",
     "local": "#1f6fd1",          # blue: added by locals, verified
+    "correction": "#8fbaf0",     # light blue halo: corrected by locals
     "background": "#fbfaf7",
 }
 
@@ -74,7 +75,8 @@ def read_osm(path):
         refs = [nd.get("ref") for nd in w.iter("nd")]
         coords = [nodes[r] for r in refs if r in nodes]
         if len(coords) >= 2:
-            ways.append({"tags": tags, "coords": coords})
+            ways.append({"id": f"way/{w.get('id')}", "tags": tags,
+                         "coords": coords})
     bounds = root.find("bounds")
     bbox = None
     if bounds is not None:
@@ -151,6 +153,8 @@ def summarise(ways, features, proj):
         "local_road_km": added_len / 1000,
         "local_buildings": added["building"],
         "local_places": added["place"],
+        "local_features": added["feature"],
+        "local_corrections": added["correction"],
         "local_estimates": estimates,
         "local_total": len(features),
         "review": local_layer.review_counts(features),
@@ -171,13 +175,47 @@ def summary_lines(s):
         lines.append(
             f"Added by locals: {s['local_roads']} roads "
             f"({s['local_road_km']:.2f} km), {s['local_buildings']} buildings, "
-            f"{s['local_places']} places; "
+            f"{s['local_places']} places, {s['local_features']} road features, "
+            f"{s['local_corrections']} corrections; "
             f"{s['local_estimates']} marked as estimates")
         r = s["review"]
         lines.append("Review: " + ", ".join(
             f"{r[k]} {local_layer.REVIEW_LABEL[k]}"
             for k in local_layer.REVIEW_STATES if r[k]))
     return lines
+
+
+FEATURE_LABELS = [
+    ("traffic_calming", None, "Speed bump"),
+    ("highway", "bus_stop", "Bus stop"),
+    ("highway", "traffic_signals", "Traffic lights"),
+    ("highway", "crossing", "Crossing"),
+    ("highway", "street_lamp", "Street light"),
+]
+
+
+def feature_label(props):
+    if props.get("name"):
+        return props["name"]
+    tags = props.get("osm_tags") or {}
+    for key, value, label in FEATURE_LABELS:
+        if key in tags and (value is None or tags[key] == value):
+            return label
+    return ", ".join(f"{k}={v}" for k, v in tags.items())
+
+
+def correction_label(props):
+    was = props.get("was") or {}
+    parts = []
+    for key, new in (props.get("changes") or {}).items():
+        old = was.get(key)
+        if new is None:
+            parts.append(f"{key} removed")
+        elif old:
+            parts.append(f"{key}: {old} \u2192 {new}")
+        else:
+            parts.append(f"{key}: {new}")
+    return "; ".join(parts)
 
 
 # --------------------------------------------------------------------------
@@ -199,14 +237,41 @@ def draw(ways, features, bbox, proj, title, out_path, summary, credit):
             width = ROAD_WIDTH.get(hw, 0.6)
             unnamed = hw in NAMEABLE and not tags.get("name")
             ax.plot(xs, ys, color=COLOUR["unnamed_road" if unnamed else "road"],
-                    lw=width, solid_capstyle="round", zorder=2)
+                    lw=1.3 if hw == "construction" else width,
+                    linestyle=(0, (1, 2)) if hw == "construction" else "-",
+                    solid_capstyle="round", zorder=2)
 
     # 2. The local layer
+    ways_by_id = {w["id"]: w for w in ways}
+    corrections_to_label = []
     for f in features:
         p = f["properties"]
         dashed = p["status"] == "estimate"
         kind = p.get("kind", "other")
-        geom = f["geometry"]
+        geom = f.get("geometry")
+        if kind == "correction":
+            target = ways_by_id.get(p.get("osm_object"))
+            lines = ([target["coords"]] if target else
+                     list(geojson_lines(geom)) if geom and geom["type"] != "Point"
+                     else [])
+            for line in lines:
+                xs, ys = zip(*[proj(*c) for c in line])
+                ax.plot(xs, ys, color=COLOUR["correction"], lw=8, alpha=0.8,
+                        zorder=1.5, solid_capstyle="round",
+                        linestyle=(0, (2, 1.5)) if dashed else "-")
+                corrections_to_label.append(((xs, ys), correction_label(p)))
+            continue
+        if not geom:
+            continue
+        if kind == "feature":
+            x, y = proj(*geom["coordinates"])
+            ax.scatter([x], [y], s=46, marker="D", zorder=5,
+                       facecolor="white" if dashed else COLOUR["local"],
+                       edgecolor=COLOUR["local"], linewidth=1.5)
+            ax.annotate(feature_label(p), (x, y), xytext=(7, -10),
+                        textcoords="offset points", fontsize=7.5,
+                        color="#123", zorder=6)
+            continue
         if geom["type"] == "Point":
             x, y = proj(*geom["coordinates"])
             ax.scatter([x], [y], s=70, zorder=5,
@@ -240,6 +305,21 @@ def draw(ways, features, bbox, proj, title, out_path, summary, credit):
         x1, y1 = proj(bbox[2], bbox[3])
         ax.set_xlim(x0, x1)
         ax.set_ylim(y0, y1)
+
+    # Label corrections at the visible middle of the line, text kept inside
+    xl, yl = ax.get_xlim(), ax.get_ylim()
+    cx = (xl[0] + xl[1]) / 2
+    for (xs, ys), label in corrections_to_label:
+        inside = [(x, y) for x, y in zip(xs, ys)
+                  if xl[0] <= x <= xl[1] and yl[0] <= y <= yl[1]] or list(zip(xs, ys))
+        (ax_, ay_), (bx_, by_) = inside[0], inside[-1]
+        mx, my = (ax_ + bx_) / 2, (ay_ + by_) / 2
+        right = mx > cx
+        ax.annotate(label, (mx, my), xytext=(-8 if right else 8, 6),
+                    textcoords="offset points", fontsize=7.5,
+                    ha="right" if right else "left", color="#0d3f7a",
+                    zorder=6, bbox=dict(boxstyle="round,pad=0.2", fc="white",
+                                        ec="none", alpha=0.85))
     ax.set_aspect("equal")
     ax.set_xticks([])
     ax.set_yticks([])
@@ -259,6 +339,8 @@ def draw(ways, features, bbox, proj, title, out_path, summary, credit):
         Line2D([], [], color=COLOUR["road"], lw=2, label="Road on OpenStreetMap"),
         Line2D([], [], color=COLOUR["unnamed_road"], lw=2,
                label="Road on OpenStreetMap, no name"),
+        Line2D([], [], color=COLOUR["road"], lw=1.5, linestyle=(0, (1, 2)),
+               label="Road under construction on OpenStreetMap"),
         Patch(color=COLOUR["building"], label="Building on OpenStreetMap"),
         Line2D([], [], color=COLOUR["local"], lw=2.4,
                label="Added by locals (verified)"),
@@ -266,6 +348,10 @@ def draw(ways, features, bbox, proj, title, out_path, summary, credit):
                label="Added by locals (estimate)"),
         Line2D([], [], color=COLOUR["local"], marker="o", lw=0, markersize=7,
                label="Place added by locals"),
+        Line2D([], [], color=COLOUR["local"], marker="D", lw=0, markersize=6,
+               label="Road feature added by locals"),
+        Line2D([], [], color=COLOUR["correction"], lw=6,
+               label="Corrected by locals"),
     ]
     ax.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.5, -0.01),
               ncol=3, fontsize=8, frameon=False)
@@ -275,7 +361,7 @@ def draw(ways, features, bbox, proj, title, out_path, summary, credit):
              va="top", color="#333")
     fig.text(0.94, 0.012, credit,
              ha="right", fontsize=8, color="#555")
-    fig.subplots_adjust(left=0.06, right=0.94, top=0.88, bottom=0.09)
+    fig.subplots_adjust(left=0.06, right=0.94, top=0.88, bottom=0.11)
     fig.savefig(out_path, facecolor=fig.get_facecolor())
     plt.close(fig)
 
