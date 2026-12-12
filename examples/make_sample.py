@@ -40,6 +40,10 @@ for i, x in enumerate(range(-250, 300, 125)):
     tags = {"highway": "residential" if i != 2 else "tertiary"}
     if i == 2:
         tags["name"] = "Market Road"
+    if i == 4:
+        # still shown as under construction, as old maps often are
+        tags = {"highway": "construction", "construction": "residential",
+                "surface": "unpaved"}
     way([(x, -300), (x, 300)], tags)
 
 # Houses along the streets, but only in the older, southern half.
@@ -130,6 +134,39 @@ features += [
             note="Needs osm_tags before it can be prepared for OpenStreetMap"),
     feature("Point", pt(250, 30), kind="place", status="estimate",
             name="School (planned)", added_by="amina", date="2026-12-08"),
+]
+# Road features and corrections to what the map already has.
+features += [
+    feature("Point", pt(-60, -125), kind="feature", status="verified",
+            verified_how="photo", osm_tags={"traffic_calming": "bump"},
+            evidence="https://example.org/sample-speed-bump.jpg",
+            note="New speed bump, added in 2026",
+            added_by="amina", date="2026-12-12",
+            review_status="ready_for_osm", reviewed_by="joseph",
+            review_date=today),
+    feature("Point", pt(-130, 125), kind="feature", status="estimate",
+            osm_tags={"highway": "bus_stop"},
+            note="Minibuses stop here; exact spot from memory",
+            added_by="joseph", date="2026-12-12"),
+    # Way 2 is the unnamed street at y = -125; a new sign gives its name.
+    feature("Point", pt(-100, -125), kind="correction", status="verified",
+            verified_how="photo", osm_object="way/2",
+            changes={"name": "Lukasa Street"}, was={"name": None},
+            evidence="https://example.org/sample-street-sign.jpg",
+            note="New street-name sign at the corner",
+            added_by="amina", date="2026-12-12",
+            review_status="ready_for_osm", reviewed_by="mulenga",
+            review_date=today),
+    # Way 10 is the eastern street the map still shows as under construction.
+    {"type": "Feature", "geometry": None, "properties": dict(
+        kind="correction", status="verified", verified_how="site_visit",
+        osm_object="way/10",
+        changes={"highway": "residential", "construction": None,
+                 "surface": "asphalt"},
+        was={"highway": "construction", "construction": "residential",
+             "surface": "unpaved"},
+        note="Construction finished and tarred in 2025",
+        added_by="mulenga", date="2026-12-12")},
 ]
 with open(os.path.join(HERE, "sample-additions.geojson"), "w",
           encoding="utf-8") as f:

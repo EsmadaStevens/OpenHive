@@ -577,6 +577,103 @@
     "added_by": "amina",
     "date": "2026-12-08"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.000539,
+     -0.0011229
+    ]
+   },
+   "properties": {
+    "kind": "feature",
+    "status": "verified",
+    "verified_how": "photo",
+    "osm_tags": {
+     "traffic_calming": "bump"
+    },
+    "evidence": "https://example.org/sample-speed-bump.jpg",
+    "note": "New speed bump, added in 2026",
+    "added_by": "amina",
+    "date": "2026-12-12",
+    "review_status": "ready_for_osm",
+    "reviewed_by": "joseph",
+    "review_date": "2026-12-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0011678,
+     0.0011229
+    ]
+   },
+   "properties": {
+    "kind": "feature",
+    "status": "estimate",
+    "osm_tags": {
+     "highway": "bus_stop"
+    },
+    "note": "Minibuses stop here; exact spot from memory",
+    "added_by": "joseph",
+    "date": "2026-12-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.0008983,
+     -0.0011229
+    ]
+   },
+   "properties": {
+    "kind": "correction",
+    "status": "verified",
+    "verified_how": "photo",
+    "osm_object": "way/2",
+    "changes": {
+     "name": "Lukasa Street"
+    },
+    "was": {
+     "name": null
+    },
+    "evidence": "https://example.org/sample-street-sign.jpg",
+    "note": "New street-name sign at the corner",
+    "added_by": "amina",
+    "date": "2026-12-12",
+    "review_status": "ready_for_osm",
+    "reviewed_by": "mulenga",
+    "review_date": "2026-12-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "kind": "correction",
+    "status": "verified",
+    "verified_how": "site_visit",
+    "osm_object": "way/10",
+    "changes": {
+     "highway": "residential",
+     "construction": null,
+     "surface": "asphalt"
+    },
+    "was": {
+     "highway": "construction",
+     "construction": "residential",
+     "surface": "unpaved"
+    },
+    "note": "Construction finished and tarred in 2025",
+    "added_by": "mulenga",
+    "date": "2026-12-12"
+   }
   }
  ]
 }

@@ -11,6 +11,10 @@ open the file in the JOSM editor, check each one, and upload it.
 Only additions that are verified, reviewed by someone, marked
 review_status "ready_for_osm" and not private are included.
 
+New things (roads, buildings, places, road features) go into a GeoJSON file
+to open in JOSM. Corrections to things already on OpenStreetMap go into a
+checklist, with a link to each object, for the mapper to edit by hand.
+
 Usage:
     python tools/prepare_osm.py data/my-additions.geojson --out data/for-osm.geojson
 """
@@ -72,10 +76,14 @@ def main(argv=None):
             print(p, file=sys.stderr)
         sys.exit(f"{args.additions}: fix the errors above first")
 
-    ready, skipped, sources = [], [], set()
+    ready, corrections, skipped, sources = [], [], [], set()
     for i, feat in enumerate(features):
         p = feat["properties"]
         if p.get("review_status") != "ready_for_osm":
+            continue
+        if p["kind"] == "correction":
+            corrections.append((i, p))
+            sources.update(changeset_source(p).split(";"))
             continue
         tags, reason = osm_tags(p)
         if tags is None:
@@ -89,18 +97,42 @@ def main(argv=None):
     for i, reason in skipped:
         print(f"feature {i} skipped: {reason}", file=sys.stderr)
 
-    if not ready:
+    if not ready and not corrections:
         print("Nothing is ready for OpenStreetMap yet.")
         return
 
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump({"type": "FeatureCollection", "features": ready}, f, indent=1)
+    if ready:
+        with open(args.out, "w", encoding="utf-8") as f:
+            json.dump({"type": "FeatureCollection", "features": ready}, f,
+                      indent=1)
+        print(f"\nWrote {len(ready)} new additions to {args.out}")
 
-    print(f"\nWrote {len(ready)} additions to {args.out}")
+    if corrections:
+        stem = args.out.rsplit(".", 1)[0]
+        checklist = f"{stem}-corrections.md"
+        lines = ["# Corrections to check and make on OpenStreetMap", ""]
+        for i, p in corrections:
+            was = p.get("was") or {}
+            lines.append(f"- [ ] [{p['osm_object']}]"
+                         f"(https://www.openstreetmap.org/{p['osm_object']}) "
+                         f"(local-layer feature {i})")
+            for key, new in p["changes"].items():
+                old = was.get(key) or "not set"
+                action = "remove" if new is None else f"set to `{new}`"
+                lines.append(f"    - `{key}`: {action} (was `{old}`)")
+            how = p.get("verified_how")
+            ev = f", evidence: {p['evidence']}" if p.get("evidence") else ""
+            lines.append(f"    - checked by: {how}{ev}")
+        with open(checklist, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+        print(f"Wrote {len(corrections)} corrections to {checklist}")
+
     print("Next, by hand:")
-    print("  1. Open the file in JOSM (File > Open) alongside current map data.")
-    print("  2. Check each addition against what's there; fix tags; don't")
-    print("     duplicate things already mapped.")
+    print("  1. Open the GeoJSON file in JOSM (File > Open) alongside current")
+    print("     map data, and work through the corrections checklist.")
+    print("  2. Check each one against what's there; fix tags; don't")
+    print("     duplicate things already mapped. Road features such as speed")
+    print("     bumps must be joined onto the road line, not left beside it.")
     print("  3. Upload under your own OpenStreetMap account with a clear")
     print(f"     changeset comment and source={';'.join(sorted(sources))}")
     print("  4. Record the changeset in each addition's osm_ref and set")

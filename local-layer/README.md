@@ -1,8 +1,50 @@
 # The local layer
 
 The local layer holds what people who live in an area know is there, but
-OpenStreetMap doesn't show yet: a road built last year, a row of new houses,
-a market, a clinic, a street name everyone uses.
+OpenStreetMap doesn't show yet, or shows wrongly: a road built last year, a
+row of new houses, a market, a new speed bump, a road the map still shows
+as under construction, a new street-name sign.
+
+## Five kinds of addition
+
+| `kind` | For | Geometry | Example |
+| --- | --- | --- | --- |
+| `road` | A road or path missing from the map | LineString | A new link road |
+| `building` | A building missing from the map | Polygon | New houses |
+| `place` | A shop, market, school, clinic and so on | Point | A community market |
+| `feature` | Something on a road | Point, on the road | Speed bump, bus stop, traffic lights, crossing, street light |
+| `correction` | A change to something already on the map | Optional | A road now tarred; a new street-name sign |
+
+A **correction** names the thing it corrects with `osm_object`. To find it,
+click the road on [openstreetmap.org](https://www.openstreetmap.org) with
+the **?** (Query features) tool; the address bar shows e.g. `way/123456789`.
+Then record the new values in `changes` and the old ones in `was`:
+
+```json
+{
+  "type": "Feature",
+  "geometry": null,
+  "properties": {"kind": "correction", "status": "verified",
+                 "verified_how": "photo", "osm_object": "way/123456789",
+                 "changes": {"name": "Lukasa Street"},
+                 "was": {"name": null},
+                 "evidence": "https://example.org/street-sign.jpg",
+                 "added_by": "amina", "date": "2026-12-12"}
+}
+```
+
+Common OpenStreetMap tags for features and corrections:
+
+| What you saw | Tags |
+| --- | --- |
+| Speed bump | `traffic_calming=bump` |
+| Minibus or bus stop | `highway=bus_stop` |
+| Traffic lights | `highway=traffic_signals` |
+| Pedestrian crossing | `highway=crossing` |
+| Street light | `highway=street_lamp` |
+| Road now tarred | `surface=asphalt` (gravel: `surface=gravel`, dirt: `surface=dirt`) |
+| Road finished, map shows construction | `highway=residential` (or its real type), and remove `construction` |
+| Street-name sign | `name=...` |
 
 It is a plain [GeoJSON](https://geojson.org) file, so any mapping tool can
 open it, and anyone can check it. Every addition carries a **contribution
@@ -16,6 +58,9 @@ added  ->  reviewed by a second person  ->  ready for OpenStreetMap  ->  submitt
 (unreviewed)   (reviewed)                    (ready_for_osm)              (submitted)
                     \-> rejected
 ```
+
+Who can review, and how disagreements are settled, is in
+[GOVERNANCE.md](../GOVERNANCE.md).
 
 Nothing goes to OpenStreetMap automatically. `tools/prepare_osm.py` gathers
 the additions marked `ready_for_osm` into a file that a mapper opens in the
@@ -67,8 +112,9 @@ would stop us sharing ours.
 
 1. **Say how sure you are.** `estimate` means placed from memory or a rough
    sketch; the preview draws estimates dashed.
-2. **A second person reviews.** The reviewer should not be the person who
-   added it.
+2. **A second person reviews.** The checker rejects any addition reviewed
+   by the person who added it. Every review records who reviewed it and
+   when.
 3. **Only verified, reviewed additions are prepared for OpenStreetMap.**
 4. **No private details.** Don't record who lives where.
 5. **Indoor plans stay private.** Floor plans of schools, clinics or homes
@@ -79,7 +125,7 @@ would stop us sharing ours.
 
 | Property | Required | Values |
 | --- | --- | --- |
-| `kind` | yes | `road` (LineString), `building` (Polygon) or `place` (Point) |
+| `kind` | yes | `road`, `building`, `place`, `feature` or `correction` (see above) |
 | `status` | yes | `verified` or `estimate` |
 | `added_by` | yes | A username or initials |
 | `date` | yes | When it was added, `YYYY-MM-DD` |
@@ -87,14 +133,18 @@ would stop us sharing ours.
 | `imagery` | if `verified_how` is `imagery` | Source and date, e.g. `Esri World Imagery, 2025` |
 | `evidence` | recommended for photos | Link to the photo or GPS track |
 | `review_status` | no (default `unreviewed`) | `unreviewed`, `reviewed`, `ready_for_osm`, `submitted`, `rejected` |
-| `reviewed_by` | once reviewed | Reviewer's username or initials |
-| `review_date` | no | `YYYY-MM-DD` |
+| `reviewed_by` | once reviewed | Reviewer's username or initials; must differ from `added_by` |
+| `review_date` | once reviewed | `YYYY-MM-DD` |
+| `review_note` | recommended if rejected | Why it was rejected or changed |
 | `osm_ref` | once submitted | e.g. `changeset/123456789` |
 | `name` | no | The name people use |
 | `note` | no | Anything useful |
 | `highway` | no, roads | OpenStreetMap road type if known, e.g. `residential`, `track` |
 | `building_type` | no, buildings | e.g. `house`, `school` |
-| `osm_tags` | needed for places sent to OSM | e.g. `{"amenity": "marketplace"}` |
+| `osm_tags` | required for features; needed for places sent to OSM | e.g. `{"traffic_calming": "bump"}`, `{"amenity": "marketplace"}` |
+| `osm_object` | required for corrections | What it corrects, e.g. `way/123456789` |
+| `changes` | required for corrections | New values, e.g. `{"surface": "asphalt"}`; `null` removes a tag |
+| `was` | recommended for corrections | Old values, so reviewers can see what changed |
 | `private` | no | `true` keeps it out of anything prepared for OpenStreetMap |
 
 Coordinates are `[longitude, latitude]`.

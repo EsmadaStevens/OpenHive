@@ -1,7 +1,9 @@
 """
 Reading and checking OpenHive local-layer files.
 
-A local-layer file is a GeoJSON FeatureCollection. Every feature carries a
+A local-layer file is a GeoJSON FeatureCollection. Additions are new roads,
+buildings, places or road features (such as speed bumps), or corrections
+to things OpenStreetMap already has (such as a road now tarred). Every feature carries a
 contribution record in its properties: who added it, when, how sure we are,
 how it was checked, and where it stands in review. The full format is in
 local-layer/README.md.
@@ -16,7 +18,7 @@ import re
 import sys
 from collections import Counter
 
-KINDS = {"road", "building", "place"}
+KINDS = {"road", "building", "place", "feature", "correction"}
 STATUSES = {"verified", "estimate"}
 VERIFIED_HOW = {"gps_survey", "photo", "site_visit", "imagery"}
 REVIEW_STATES = ["unreviewed", "reviewed", "ready_for_osm", "submitted", "rejected"]
@@ -27,7 +29,12 @@ GEOMETRY_FOR_KIND = {
     "road": {"LineString", "MultiLineString"},
     "building": {"Polygon", "MultiPolygon"},
     "place": {"Point"},
+    "feature": {"Point"},
+    # a correction points at something already on OpenStreetMap; its
+    # geometry is optional and only shows where it is
+    "correction": None,
 }
+OSM_OBJECT_RE = re.compile(r"^(node|way|relation)/\d+$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -55,9 +62,32 @@ def check_feature(i, feature):
     kind = p.get("kind")
     if kind not in KINDS:
         error(f"kind must be one of {sorted(KINDS)} (got {kind!r})")
-    elif geom.get("type") not in GEOMETRY_FOR_KIND[kind]:
+    elif GEOMETRY_FOR_KIND[kind] and geom.get("type") not in GEOMETRY_FOR_KIND[kind]:
         error(f"a {kind} needs {' or '.join(sorted(GEOMETRY_FOR_KIND[kind]))} "
               f"geometry (got {geom.get('type')!r})")
+
+    tags = p.get("osm_tags")
+    if tags is not None and not isinstance(tags, dict):
+        error("osm_tags must be an object of key/value pairs")
+    if kind == "feature" and not tags:
+        error("a feature needs osm_tags saying what it is, e.g. "
+              '{"traffic_calming": "bump"} for a speed bump')
+
+    if kind == "correction":
+        target = p.get("osm_object")
+        if not target or not OSM_OBJECT_RE.match(str(target)):
+            error("a correction needs osm_object: what it corrects on "
+                  "OpenStreetMap, e.g. 'way/123456789'")
+        changes = p.get("changes")
+        if not isinstance(changes, dict) or not changes:
+            error("a correction needs changes: the tags to set, e.g. "
+                  '{"surface": "asphalt"}; use null to remove a tag')
+        was = p.get("was")
+        if was is not None and not isinstance(was, dict):
+            error("was must be an object of the old values")
+        elif not was:
+            warn("no 'was' recorded; note the old values so reviewers can "
+                 "see what changed")
 
     status = p.get("status")
     if status not in STATUSES:
@@ -87,11 +117,18 @@ def check_feature(i, feature):
         error(f"review_status must be one of {REVIEW_STATES} (got {review!r})")
     else:
         if review != "unreviewed":
-            if not p.get("reviewed_by"):
+            reviewer = p.get("reviewed_by")
+            if not reviewer:
                 error(f"review_status '{review}' needs reviewed_by")
-            if p.get("reviewed_by") and p.get("reviewed_by") == p.get("added_by"):
-                warn("reviewed by the same person who added it; a second "
-                     "person should review")
+            elif str(reviewer).strip().lower() == str(p.get("added_by", "")).strip().lower():
+                error("contributors cannot review their own additions; "
+                      "a second person must review it")
+            rdate = p.get("review_date")
+            if not rdate or not DATE_RE.match(str(rdate)):
+                error(f"review_status '{review}' needs review_date as "
+                      f"YYYY-MM-DD (got {rdate!r})")
+            if review == "rejected" and not p.get("review_note"):
+                warn("rejected without a review_note saying why")
         if review in ("ready_for_osm", "submitted"):
             if status != "verified":
                 error("only verified additions can go to OpenStreetMap")
