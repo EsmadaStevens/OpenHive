@@ -4,7 +4,7 @@
 
 ![Preview of the Libonda Road area in Lusaka: roads and buildings from OpenStreetMap, unnamed street segments in amber, and a speed hump and a name record added by a resident](data/libonda-road/libonda-road-preview.png)
 
-*The first real test: the Libonda Road area of Lusaka. 7 of the 10 street segments here have no name on OpenStreetMap, and the newly built speed hump isn't on it at all. [More about this test](data/libonda-road/README.md).*
+*The first real test: the Libonda Road area of Lusaka. 7 of the 10 street segments here have no name on OpenStreetMap, and the newly built speed hump isn't on it at all. [About this pilot, with before and after](data/libonda-road/README.md).*
 
 ## Why this exists
 
@@ -43,7 +43,7 @@ The first project built on OpenHive will be *Hollowed: Outbreak*, a multiplayer 
 | `tools/map_preview.py` | Draws what OpenStreetMap knows about an area, highlights streets with no name and roads still marked as under construction, draws local additions and corrections on top, and summarises them |
 | `tools/prepare_osm.py` | Gathers reviewed additions into a file, and corrections into a checklist, that a mapper checks and uploads to OpenStreetMap by hand. **It uploads nothing itself.** |
 
-How to add things, including how to take photos, is in [local-layer/README.md](local-layer/README.md). Who reviews, and how disagreements are settled, is in [GOVERNANCE.md](GOVERNANCE.md).
+How to add things, including how to take photos, is in [local-layer/README.md](local-layer/README.md). Who reviews, and how disagreements are settled, is in [GOVERNANCE.md](GOVERNANCE.md); how to review, in [REVIEWING.md](REVIEWING.md).
 
 ### Try it
 
