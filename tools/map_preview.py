@@ -169,15 +169,24 @@ def summary_lines(s):
     if s["streets_checked_for_names"]:
         pct = 100 * s["streets_without_name"] / s["streets_checked_for_names"]
         lines.append(
-            f"Streets with no name: {s['streets_without_name']} of "
+            f"Street segments with no name: {s['streets_without_name']} of "
             f"{s['streets_checked_for_names']} ({pct:.0f}%)")
     if s["local_total"]:
-        lines.append(
-            f"Added by locals: {s['local_roads']} roads "
-            f"({s['local_road_km']:.2f} km), {s['local_buildings']} buildings, "
-            f"{s['local_places']} places, {s['local_features']} road features, "
-            f"{s['local_corrections']} corrections; "
-            f"{s['local_estimates']} marked as estimates")
+        def count(n, one, many):
+            return f"{n} {one if n == 1 else many}"
+        parts = []
+        if s["local_roads"]:
+            parts.append(count(s["local_roads"], "road", "roads")
+                         + f" ({s['local_road_km']:.2f} km)")
+        for key, one, many in [("local_buildings", "building", "buildings"),
+                               ("local_places", "place", "places"),
+                               ("local_features", "road feature", "road features"),
+                               ("local_corrections", "correction", "corrections")]:
+            if s[key]:
+                parts.append(count(s[key], one, many))
+        lines.append("Added by locals: " + ", ".join(parts)
+                     + f"; {s['local_estimates']} marked as "
+                     + ("an estimate" if s["local_estimates"] == 1 else "estimates"))
         r = s["review"]
         lines.append("Review: " + ", ".join(
             f"{r[k]} {local_layer.REVIEW_LABEL[k]}"
@@ -226,7 +235,23 @@ def correction_label(props):
 # Drawing
 # --------------------------------------------------------------------------
 def draw(ways, features, bbox, proj, title, out_path, summary, credit):
-    fig, ax = plt.subplots(figsize=(10, 10.6), dpi=150)
+    # Size the figure to the area's shape, so a wide area isn't padded
+    # with empty space above and below.
+    if bbox:
+        x0, y0 = proj(bbox[0], bbox[1])
+        x1, y1 = proj(bbox[2], bbox[3])
+    else:
+        pts = [proj(*c) for w in ways for c in w["coords"]]
+        xs_, ys_ = zip(*pts)
+        x0, x1, y0, y1 = min(xs_), max(xs_), min(ys_), max(ys_)
+    aspect = min(max((y1 - y0) / (x1 - x0), 0.4), 1.6)
+    width_in, map_w = 10.0, 8.8
+    map_h = map_w * aspect
+    header, footer = 1.45, 1.05
+    height_in = header + map_h + footer
+    fig = plt.figure(figsize=(width_in, height_in), dpi=150)
+    ax = fig.add_axes([0.6 / width_in, footer / height_in,
+                       map_w / width_in, map_h / height_in])
     fig.patch.set_facecolor(COLOUR["background"])
     ax.set_facecolor(COLOUR["background"])
 
@@ -303,12 +328,31 @@ def draw(ways, features, bbox, proj, title, out_path, summary, credit):
                             textcoords="offset points", fontsize=8,
                             color=COLOUR["local"], zorder=6)
 
-    # Frame the export's own bounds when we have them
-    if bbox:
-        x0, y0 = proj(bbox[0], bbox[1])
-        x1, y1 = proj(bbox[2], bbox[3])
-        ax.set_xlim(x0, x1)
-        ax.set_ylim(y0, y1)
+    # Frame the area
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
+
+    # Name each named road once, along its longest piece
+    longest = {}
+    for w in ways:
+        name = w["tags"].get("name")
+        if "highway" in w["tags"] and name:
+            pts = [proj(*c) for c in w["coords"]]
+            for a, b in zip(pts, pts[1:]):
+                seg = math.dist(a, b)
+                mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+                if x0 < mx < x1 and y0 < my < y1 and seg > longest.get(name, (0,))[0]:
+                    longest[name] = (seg, a, b)
+    for name, (seg, a, b) in longest.items():
+        angle = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+        if angle > 90:
+            angle -= 180
+        elif angle < -90:
+            angle += 180
+        ax.annotate(name, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), xytext=(0, 6),
+                    textcoords="offset points", ha="center", fontsize=7.5,
+                    color="#555", rotation=angle, rotation_mode="anchor",
+                    zorder=5)
 
     # Label corrections at the visible middle of the line, text kept inside
     xl, yl = ax.get_xlim(), ax.get_ylim()
@@ -360,12 +404,13 @@ def draw(ways, features, bbox, proj, title, out_path, summary, credit):
     ax.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.5, -0.01),
               ncol=3, fontsize=8, frameon=False)
 
-    fig.suptitle(title, x=0.06, ha="left", fontsize=15, fontweight="bold", y=0.985)
-    fig.text(0.06, 0.945, "\n".join(summary_lines(summary)), fontsize=9,
-             va="top", color="#333")
-    fig.text(0.94, 0.012, credit,
+    left = 0.6 / width_in
+    fig.text(left, 1 - 0.25 / height_in, title, ha="left", va="top",
+             fontsize=15, fontweight="bold")
+    fig.text(left, 1 - 0.62 / height_in, "\n".join(summary_lines(summary)),
+             fontsize=9, va="top", color="#333")
+    fig.text(1 - left, 0.12 / height_in, credit,
              ha="right", fontsize=8, color="#555")
-    fig.subplots_adjust(left=0.06, right=0.94, top=0.88, bottom=0.11)
     fig.savefig(out_path, facecolor=fig.get_facecolor())
     plt.close(fig)
 
