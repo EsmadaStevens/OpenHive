@@ -12,7 +12,7 @@ as under construction, a new street-name sign.
 | `road` | A road or path missing from the map | LineString | A new link road |
 | `building` | A building missing from the map | Polygon | New houses |
 | `place` | A shop, market, school, clinic and so on | Point | A community market |
-| `feature` | Something on a road | Point, on the road | Speed bump, bus stop, traffic lights, crossing, street light |
+| `feature` | Something on a road | Point, on the road | Speed bump or hump, bus stop, traffic lights, crossing, street light |
 | `correction` | A change to something already on the map | Optional | A road now tarred; a new street-name sign |
 
 A **correction** names the thing it corrects with `osm_object`. To find it,
@@ -37,7 +37,11 @@ Common OpenStreetMap tags for features and corrections:
 
 | What you saw | Tags |
 | --- | --- |
-| Speed bump | `traffic_calming=bump` |
+| Speed bump: short and sharp, you feel a jolt | `traffic_calming=bump` |
+| Speed hump: longer and rounded, a gentle rise | `traffic_calming=hump` |
+| Raised flat-top section, often a crossing | `traffic_calming=table` |
+| Rows of small ridges that rattle the car | `traffic_calming=rumble_strip` |
+| Not sure which | `traffic_calming=yes`, and a photo so a reviewer can decide |
 | Minibus or bus stop | `highway=bus_stop` |
 | Traffic lights | `highway=traffic_signals` |
 | Pedestrian crossing | `highway=crossing` |

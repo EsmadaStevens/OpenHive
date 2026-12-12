@@ -34,6 +34,10 @@ GEOMETRY_FOR_KIND = {
     # geometry is optional and only shows where it is
     "correction": None,
 }
+# OpenStreetMap's traffic_calming values. Different shapes are different
+# features: a short sharp bump is not a long rounded hump.
+TRAFFIC_CALMING = {"bump", "hump", "table", "cushion", "rumble_strip",
+                   "chicane", "choker", "island", "dip", "yes"}
 OSM_OBJECT_RE = re.compile(r"^(node|way|relation)/\d+$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -72,6 +76,14 @@ def check_feature(i, feature):
     if kind == "feature" and not tags:
         error("a feature needs osm_tags saying what it is, e.g. "
               '{"traffic_calming": "bump"} for a speed bump')
+    if isinstance(tags, dict) and "traffic_calming" in tags:
+        tc = tags["traffic_calming"]
+        if tc not in TRAFFIC_CALMING:
+            error(f"traffic_calming must be one of {sorted(TRAFFIC_CALMING)} "
+                  f"(got {tc!r}); see local-layer/README.md")
+        elif tc == "yes":
+            warn("traffic_calming 'yes' doesn't say which kind; use bump, "
+                 "hump or table if you can tell")
 
     if kind == "correction":
         target = p.get("osm_object")

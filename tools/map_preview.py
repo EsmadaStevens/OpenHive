@@ -186,7 +186,11 @@ def summary_lines(s):
 
 
 FEATURE_LABELS = [
-    ("traffic_calming", None, "Speed bump"),
+    ("traffic_calming", "bump", "Speed bump"),
+    ("traffic_calming", "hump", "Speed hump"),
+    ("traffic_calming", "table", "Raised crossing"),
+    ("traffic_calming", "rumble_strip", "Rumble strip"),
+    ("traffic_calming", None, "Traffic calming"),
     ("highway", "bus_stop", "Bus stop"),
     ("highway", "traffic_signals", "Traffic lights"),
     ("highway", "crossing", "Crossing"),
