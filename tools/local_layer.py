@@ -180,7 +180,7 @@ def main(argv=None):
     errors = sum(p.level == "error" for p in problems)
     warnings = len(problems) - errors
     counts = review_counts(features)
-    print(f"{len(features)} additions; "
+    print(f"{len(features)} addition{'' if len(features) == 1 else 's'}; "
           + ", ".join(f"{counts[s]} {REVIEW_LABEL[s]}"
                       for s in REVIEW_STATES if counts[s]))
     print(f"{errors} errors, {warnings} warnings")
