@@ -8,14 +8,13 @@
 
 ## Why this exists
 
-<!--
-Write this section yourself, in your own voice. Points to cover:
-- What you saw: satellite images of your area still show it under construction
-- Roads, homes and whole neighbourhoods in Lusaka that maps don't show, and streets with no names
-- Why it matters: you've never seen a game, or even a clip, set where you live
-- "Made by us, for us": the people who live here should be able to build with their own places
-Keep it short: 3 or 4 sentences.
--->
+Zambia is changing. Our towns and cities are growing, new roads are being built, and neighbourhoods are expanding. But the digital maps we rely on don't always keep up. In my neighbourhood in Lusaka, seven of the ten street segments have no name on OpenStreetMap. The satellite imagery still shows my house under construction, a newly built speed hump is missing entirely, and one ride-hailing app identifies one of our roads by a name nobody here uses. These might seem like small inaccuracies, but they affect how people navigate, find places and understand the communities around them.
+
+We are increasingly connected to technology, yet too often we remain consumers of tools and infrastructure built without much input from the people who use them. Africa has its own geography, patterns of development and local knowledge. Zambia is not simply a place to be mapped by someone else. The people who live here understand their streets, landmarks and everyday challenges in ways that cannot always be captured by satellite imagery or existing datasets. We need tools built with us, for us, and shaped by the people who understand these places best.
+
+OpenHive starts in Lusaka with a simple idea: give communities the ability to map their surroundings, contribute local knowledge and turn that information into something useful. The ambition goes beyond maps. We want to make it possible to create interactive 3D environments and local simulations that can support games, education, urban planning and emergency preparedness. We are starting in Zambia, but building with the hope that communities across Africa can contribute to, use, adapt and shape this open infrastructure.
+
+The places we live in deserve to be represented by the people who know them.
 
 ## What OpenHive connects
 
