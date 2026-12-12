@@ -8,7 +8,7 @@ OpenHive's first proof of concept: one resident checking one neighbourhood of Lu
 | **Map data** | OpenStreetMap export downloaded 12 December 2026; latest edit in it dated 28 September 2026 |
 | **Area** | Longitude 28.37290 to 28.38294, latitude −15.47362 to −15.46664 (about 1.1 km × 0.8 km) |
 | **Contributor** | esmada |
-| **Status** | 2 additions, both awaiting review |
+| **Status** | 1 addition, awaiting review; 1 withdrawn |
 
 ## Before and after
 
@@ -66,9 +66,12 @@ Road lengths include the parts of each way that run outside the area.
 | Addition | Kind | Status | Evidence |
 | --- | --- | --- | --- |
 | Speed hump across Libonda Road, with "hump ahead" warning signs on both approaches | Road feature (`traffic_calming=hump`) | Verified by photo | [Photo](photos/libonda-road-hump.jpg) |
-| Other maps sometimes call it Shiwangandu Road | Correction (`alt_name`) | **Estimate** | [Street sign](photos/libonda-road-sign.jpg) confirms "Libonda Rd" |
 
-The street sign confirms the name OpenStreetMap already has. The second name stays an estimate: it should only go on OpenStreetMap if residents actually use it, and names must never be copied from other maps.
+### Withdrawn: a second name
+
+The contributor first recorded "Shiwangandu Road" as a possible second name, as an estimate. On checking, that name appears only on one commercial ride-hailing map; the street sign ([photo](photos/libonda-road-sign.jpg)), residents and every other map use **Libonda Road**, which OpenStreetMap already has. A name from another company's map isn't a local name, and copying it would break OpenStreetMap's rules, so the entry was withdrawn on 12 December 2026.
+
+This is itself a finding: the same road can carry different names on different maps, and the street sign plus local knowledge settled which is right.
 
 Data: [`libonda-road-additions.geojson`](libonda-road-additions.geojson).
 
@@ -77,11 +80,11 @@ Data: [`libonda-road-additions.geojson`](libonda-road-additions.geojson).
 `python tools/local_layer.py data/libonda-road/libonda-road-additions.geojson` on 12 December 2026:
 
 ```
-2 additions; 2 unreviewed
+1 addition; 1 unreviewed
 0 errors, 0 warnings
 ```
 
-Nothing is ready for OpenStreetMap yet: each addition needs a second person to review it (see [REVIEWING.md](../../REVIEWING.md)).
+Nothing is ready for OpenStreetMap yet: the addition needs a second person to review it (see [REVIEWING.md](../../REVIEWING.md)).
 
 ## Still to record
 

@@ -184,9 +184,11 @@ def summary_lines(s):
                                ("local_corrections", "correction", "corrections")]:
             if s[key]:
                 parts.append(count(s[key], one, many))
-        lines.append("Added by locals: " + ", ".join(parts)
-                     + f"; {s['local_estimates']} marked as "
+        line = "Added by locals: " + ", ".join(parts)
+        if s["local_estimates"]:
+            line += (f"; {s['local_estimates']} marked as "
                      + ("an estimate" if s["local_estimates"] == 1 else "estimates"))
+        lines.append(line)
         r = s["review"]
         lines.append("Review: " + ", ".join(
             f"{r[k]} {local_layer.REVIEW_LABEL[k]}"
