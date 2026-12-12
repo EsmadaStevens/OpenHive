@@ -43,7 +43,7 @@ The first project built on OpenHive will be *Hollowed: Outbreak*, a multiplayer 
 | `tools/map_preview.py` | Draws what OpenStreetMap knows about an area, highlights streets with no name, draws local additions on top, and summarises them |
 | `tools/prepare_osm.py` | Gathers reviewed additions into a file a mapper can check and upload to OpenStreetMap by hand. **It uploads nothing itself.** |
 
-How to add things, including how to take photos, is in [local-layer/README.md](local-layer/README.md).
+How to add things, including how to take photos, is in [local-layer/README.md](local-layer/README.md). Who reviews, and how disagreements are settled, is in [GOVERNANCE.md](GOVERNANCE.md).
 
 ### Try it
 

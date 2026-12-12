@@ -87,11 +87,18 @@ def check_feature(i, feature):
         error(f"review_status must be one of {REVIEW_STATES} (got {review!r})")
     else:
         if review != "unreviewed":
-            if not p.get("reviewed_by"):
+            reviewer = p.get("reviewed_by")
+            if not reviewer:
                 error(f"review_status '{review}' needs reviewed_by")
-            if p.get("reviewed_by") and p.get("reviewed_by") == p.get("added_by"):
-                warn("reviewed by the same person who added it; a second "
-                     "person should review")
+            elif str(reviewer).strip().lower() == str(p.get("added_by", "")).strip().lower():
+                error("contributors cannot review their own additions; "
+                      "a second person must review it")
+            rdate = p.get("review_date")
+            if not rdate or not DATE_RE.match(str(rdate)):
+                error(f"review_status '{review}' needs review_date as "
+                      f"YYYY-MM-DD (got {rdate!r})")
+            if review == "rejected" and not p.get("review_note"):
+                warn("rejected without a review_note saying why")
         if review in ("ready_for_osm", "submitted"):
             if status != "verified":
                 error("only verified additions can go to OpenStreetMap")

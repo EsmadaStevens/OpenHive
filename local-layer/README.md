@@ -17,6 +17,9 @@ added  ->  reviewed by a second person  ->  ready for OpenStreetMap  ->  submitt
                     \-> rejected
 ```
 
+Who can review, and how disagreements are settled, is in
+[GOVERNANCE.md](../GOVERNANCE.md).
+
 Nothing goes to OpenStreetMap automatically. `tools/prepare_osm.py` gathers
 the additions marked `ready_for_osm` into a file that a mapper opens in the
 JOSM editor, checks, and uploads by hand under their own OpenStreetMap
@@ -67,8 +70,9 @@ would stop us sharing ours.
 
 1. **Say how sure you are.** `estimate` means placed from memory or a rough
    sketch; the preview draws estimates dashed.
-2. **A second person reviews.** The reviewer should not be the person who
-   added it.
+2. **A second person reviews.** The checker rejects any addition reviewed
+   by the person who added it. Every review records who reviewed it and
+   when.
 3. **Only verified, reviewed additions are prepared for OpenStreetMap.**
 4. **No private details.** Don't record who lives where.
 5. **Indoor plans stay private.** Floor plans of schools, clinics or homes
@@ -87,8 +91,9 @@ would stop us sharing ours.
 | `imagery` | if `verified_how` is `imagery` | Source and date, e.g. `Esri World Imagery, 2025` |
 | `evidence` | recommended for photos | Link to the photo or GPS track |
 | `review_status` | no (default `unreviewed`) | `unreviewed`, `reviewed`, `ready_for_osm`, `submitted`, `rejected` |
-| `reviewed_by` | once reviewed | Reviewer's username or initials |
-| `review_date` | no | `YYYY-MM-DD` |
+| `reviewed_by` | once reviewed | Reviewer's username or initials; must differ from `added_by` |
+| `review_date` | once reviewed | `YYYY-MM-DD` |
+| `review_note` | recommended if rejected | Why it was rejected or changed |
 | `osm_ref` | once submitted | e.g. `changeset/123456789` |
 | `name` | no | The name people use |
 | `note` | no | Anything useful |
