@@ -1,0 +1,48 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.3793781,
+     -15.4688574
+    ]
+   },
+   "properties": {
+    "kind": "feature",
+    "status": "verified",
+    "verified_how": "photo",
+    "osm_tags": {
+     "traffic_calming": "hump"
+    },
+    "evidence": "data/libonda-road/photos/libonda-road-hump.jpg",
+    "note": "Recently added speed hump across Libonda Road, asphalt with chevron markings; cars slow gently. 'Hump ahead' warning signs on both approaches. Position from the photographer's map pin, placed on the road line (about 20 m away).",
+    "added_by": "esmada",
+    "date": "2026-12-12",
+    "review_status": "unreviewed"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "kind": "correction",
+    "status": "estimate",
+    "osm_object": "way/541930964",
+    "changes": {
+     "alt_name": "Shiwangandu Road"
+    },
+    "was": {
+     "alt_name": null
+    },
+    "evidence": "data/libonda-road/photos/libonda-road-sign.jpg",
+    "note": "Street sign confirms the name already on OpenStreetMap: Libonda Road. Some other maps label it Shiwangandu Road. Stays an estimate: only add alt_name if residents actually use that name. Never copy names from other maps.",
+    "added_by": "esmada",
+    "date": "2026-12-12",
+    "review_status": "unreviewed"
+   }
+  }
+ ]
+}

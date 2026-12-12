@@ -2,9 +2,9 @@
 
 **Turning local knowledge into open digital worlds, starting with Lusaka, Zambia.**
 
-![Sample preview: roads and buildings on OpenStreetMap in grey, unnamed streets in amber, and local additions in blue](examples/sample-preview.png)
+![Preview of the Libonda Road area in Lusaka: roads and buildings from OpenStreetMap, unnamed street segments in amber, and a speed hump and a name record added by a resident](data/libonda-road/libonda-road-preview.png)
 
-*The image above uses made-up sample data. A preview of a real Lusaka neighbourhood is coming.*
+*The first real test: the Libonda Road area of Lusaka. 7 of the 10 street segments here have no name on OpenStreetMap, and the newly built speed hump isn't on it at all. [More about this test](data/libonda-road/README.md).*
 
 ## Why this exists
 
